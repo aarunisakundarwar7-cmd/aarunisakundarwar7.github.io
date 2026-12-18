@@ -1,1 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aaruni Sakundarwar – Software Developer Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Aaruni Sakundarwar, a final-year Information Technology student in Nagpur looking for a software development internship or entry-level role. Shows three projects, skills, education and contact details, plus a small text-to-speech demo. Clean light and dark layout with an orange accent. Also known as a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16213A; --muted:#566079; --line:#D9DEE7;
+  --orange:#E8731A; --orange-ink:#B8500A; --on-orange:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10162A; --surface:#182039; --ink:#EEF1F7; --muted:#A3ADC6; --line:#2B3555;
+    --orange:#F28A38; --orange-ink:#F6A560; --on-orange:#10162A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10162A; --surface:#182039; --ink:#EEF1F7; --muted:#A3ADC6; --line:#2B3555;
+  --orange:#F28A38; --orange-ink:#F6A560; --on-orange:#10162A;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+p{margin:0 0 1em;max-width:62ch}
 
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav li a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;white-space:nowrap}
+nav li a:hover{color:var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+
+/* hero */
+.hero{padding:72px 0 64px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:800;max-width:11ch}
+.hero .role{font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--muted);margin:24px 0 32px;max-width:36ch}
+.slice{position:absolute;right:-90px;top:40px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,transparent 0 46%,var(--orange) 46.5% 100%);opacity:.95;pointer-events:none}
+.slice::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 12%,var(--bg) 12% 14%,transparent 14% 37%,var(--bg) 37% 39%,transparent 39% 62%,var(--bg) 62% 64%,transparent 64% 87%,var(--bg) 87% 89%,transparent 89%)}
+@media (max-width:700px){.slice{width:200px;height:200px;right:-70px;top:20px;opacity:.5}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.btn:hover{transform:translateY(-1px)}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:32px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-content:start}
+dt{color:var(--muted)} dd{margin:0;font-weight:500}
+
+/* projects */
+.project{display:grid;grid-template-columns:200px 1fr;gap:12px 40px;padding:32px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+@media (max-width:760px){.project{grid-template-columns:1fr}}
+.project h3{font-size:1.5rem;margin-bottom:6px}
+.meta{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:var(--surface)}
+.project ul{margin:0;padding-left:1.1em;max-width:64ch}
+.project li{margin-bottom:.55em}
+.status{color:var(--orange-ink);font-weight:700}
+
+/* demo */
+.demo{margin-top:20px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:560px}
+.demo label{display:block;font-weight:700;margin-bottom:8px}
+.demo textarea{width:100%;min-height:72px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;resize:vertical}
+.demo .row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.demo button{font:inherit;font-weight:700;padding:9px 18px;border-radius:8px;border:0;background:var(--orange);color:var(--on-orange);cursor:pointer}
+.demo button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.demo small{color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:1px solid var(--line);background:var(--surface)}
+.skills div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.skills h3{font-size:1.05rem;margin-bottom:8px}
+.skills p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* education */
+.edu{list-style:none;margin:0;padding:0;max-width:760px}
+.edu li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.edu li:last-child{border-bottom:0}
+.edu span{color:var(--muted)}
+.learn{margin-top:36px;display:grid;gap:14px;max-width:760px}
+.learn p{margin:0}
+
+/* contact */
+.contact h2{font-size:clamp(2rem,6vw,3.6rem);max-width:16ch}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:24px;font-size:1.15rem}
+.links a{text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--orange)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <b>Aaruni S.</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="slice" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Aaruni Sakundarwar</h1>
+    <p class="role">Final-year IT student in Nagpur who builds responsive, API-driven web apps. Looking for a Software Development Engineer internship or entry-level role.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="mailto:sakundarwaraaruni791@gmail.com">Email me</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I'm finishing a B.E. in Information Technology at G.H. Raisoni College of Engineering, Nagpur. My work so far covers full-stack web development, object-oriented programming, data structures and algorithms in C++, and using generative AI in web development.</p>
+      <p>I like building interfaces that load fast, work on any screen, and pull live data from REST APIs. I also solve problems in C++ to keep my fundamentals sharp.</p>
+    </div>
+    <dl>
+      <dt>Based in</dt><dd>Nagpur, Maharashtra</dd>
+      <dt>Studying</dt><dd>B.E. Information Technology</dd>
+      <dt>CGPA</dt><dd>7.55</dd>
+      <dt>Looking for</dt><dd>SDE internship or entry-level role</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <h3>Aura MED</h3>
+        <div class="meta">Healthcare appointment booking, 2025</div>
+        <div style="margin-top:10px"><span class="tag">React.js</span><span class="tag">REST API</span></div>
+      </div>
+      <ul>
+        <li>Built a fully responsive healthcare web app in React.js that fetches and shows real-time data through REST APIs, cutting average page load time by 30%.</li>
+        <li>Designed a priority-based appointment scheduling system with buffer-time logic, which reduced scheduling conflicts by about 25% across 50+ simulated bookings.</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Text-to-Voice Converter and Language Translator</h3>
+        <div class="meta">Web app, 2024</div>
+        <div style="margin-top:10px"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Built a text-to-speech app on the browser's native Web Speech API that turns typed text into voice in 10+ languages.</li>
+          <li>Added a translation feature that cut manual translation effort for multilingual users by an estimated 40%.</li>
+        </ul>
+        <div class="demo">
+          <label for="tts">Try the idea: type something and hear it</label>
+          <textarea id="tts">Hello! I'm Aaruni, and I build web apps.</textarea>
+          <div class="row">
+            <button id="speak" type="button">Speak</button>
+            <button id="stop" type="button" class="alt">Stop</button>
+            <small id="ttsmsg" role="status"></small>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Local Service Finder</h3>
+        <div class="meta">Platform design, 2026</div>
+        <div style="margin-top:10px"><span class="tag">React.js</span><span class="tag">CSS</span></div>
+      </div>
+      <ul>
+        <li>Designed a platform that connects people with nearby electricians, plumbers, house cleaners and carpenters through GPS-based discovery within a 10 km radius.</li>
+        <li>Planned dual user and provider sign-in, secure booking with integrated payments, smart service recommendations, and ratings and reviews across 4+ service categories.</li>
+        <li>Scoped booking history and multi-language support (3+ languages) to improve accessibility and keep users coming back.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><p>C++, Java, HTML, CSS, JavaScript</p></div>
+      <div><h3>Frameworks</h3><p>React.js</p></div>
+      <div><h3>Databases</h3><p>SQL</p></div>
+      <div><h3>Tools</h3><p>Git, GitHub, VS Code, REST APIs, Figma</p></div>
+      <div><h3>Core concepts</h3><p>Object-oriented programming, data structures and algorithms, error handling, responsive web design, generative AI for web development</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education and learning</h2>
+    <ul class="edu">
+      <li><div><strong>B.E. Information Technology</strong><br>G.H. Raisoni College of Engineering, Nagpur</div><span>2023 – present</span></li>
+      <li><div><strong>Class XII</strong><br>Prerna Junior College, Nagpur</div><span>2023</span></li>
+      <li><div><strong>Class X</strong><br>St. Xavier's High School, Nagpur</div><span>2021</span></li>
+    </ul>
+    <div class="learn">
+      <p><strong>DSA Masterclass, CodeHelp (2025).</strong> Data structures and algorithms, complexity analysis and problem solving in C++.</p>
+      <p><strong>Full Stack Web Development (in progress).</strong> HTML, CSS, JavaScript and React.js for end-to-end web apps.</p>
+      <p><strong>Figma UI/UX Design Certification.</strong> Wireframing, prototyping and design systems.</p>
+      <p><strong>SIT Novate Hackathon.</strong> Worked in a team to design and build a solution under time limits.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>I'm open to internships and entry-level software roles. The fastest way to reach me is email.</p>
+    <div class="links">
+      <a href="mailto:sakundarwaraaruni791@gmail.com">sakundarwaraaruni791@gmail.com</a>
+      <a href="tel:+919561833121">+91 95618 33121</a>
+      <a href="https://linkedin.com/in/aaruni-sakundarwar-b0a481280" target="_blank" rel="noopener">linkedin.com/in/aaruni-sakundarwar-b0a481280</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Aaruni Sakundarwar · Nagpur, India</div></footer>
+
+<script>
+(function(){
+  var msg=document.getElementById('ttsmsg'),box=document.getElementById('tts');
+  var ok='speechSynthesis' in window;
+  if(!ok){msg.textContent='Speech is not supported in this browser.';}
+  document.getElementById('speak').addEventListener('click',function(){
+    if(!ok)return;
+    try{
+      speechSynthesis.cancel();
+      var t=box.value.trim();
+      if(!t){msg.textContent='Type some text first.';return;}
+      speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+      msg.textContent='';
+    }catch(e){msg.textContent='Could not play audio here.';}
+  });
+  document.getElementById('stop').addEventListener('click',function(){
+    try{if(ok)speechSynthesis.cancel();}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
